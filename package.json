@@ -18,6 +18,7 @@
   ],
   "scripts": {
     "test": "vitest run",
+    "typecheck": "tsc --noEmit",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "build": "rollup -c",
@@ -65,7 +66,7 @@
     "rimraf": "^6.1.4",
     "rollup": "^4.70.0",
     "rollup-plugin-typescript2": "^0.37.0",
-    "typescript": "^5.3.3",
+    "typescript": "~5.6.3",
     "vitest": "^4.1.12"
   },
   "keywords": [
