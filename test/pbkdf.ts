@@ -1,7 +1,8 @@
+import { describe } from "vitest";
 import { Convert } from "pvtsutils";
 import { liner, testCrypto } from "./utils";
 
-context("PBKDF", () => {
+describe("PBKDF", () => {
 
   testCrypto(liner, [
     {

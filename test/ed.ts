@@ -1,13 +1,16 @@
+import { describe, it } from "vitest";
 import * as assert from "assert";
 import { Crypto as NodeCrypto } from "@peculiar/webcrypto";
 import { Crypto } from "../src";
+// sets the native crypto used by liner (mocha used to load it via the other specs)
+import "./utils/init";
 
 const crypto = new NodeCrypto();
 const liner = new Crypto();
 
-context("ED", () => {
+describe("ED", () => {
 
-  context("generate/export/import/sign/verify", () => {
+  describe("generate/export/import/sign/verify", () => {
     const alg = { name: "EdDSA", namedCurve: "Ed25519" };
     const data = Buffer.from("Some message to sign");
 

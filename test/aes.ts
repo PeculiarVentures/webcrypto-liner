@@ -1,8 +1,9 @@
+import { describe } from "vitest";
 import { Convert } from "pvtsutils";
 import { Browser } from "../src/helper";
 import { browser, liner, testCrypto } from "./utils";
 
-context("AES", () => {
+describe("AES", () => {
 
   testCrypto(liner, [
     //#region AES-CBC
@@ -533,7 +534,7 @@ context("AES", () => {
     //#region AES-KW
     {
       name: "AES-128-KW",
-      skip: typeof module !== "undefined", // skip for nodejs
+      skip: typeof process !== "undefined", // skip for nodejs
       actions: {
         generateKey: [
           {
@@ -593,7 +594,7 @@ context("AES", () => {
     },
     {
       name: "AES-192-KW",
-      skip: typeof module !== "undefined" // skip for nodejs
+      skip: typeof process !== "undefined" // skip for nodejs
         || browser.name === Browser.Chrome, // Chrome doesn't support AES-192-KW
       actions: {
         generateKey: [
@@ -654,7 +655,7 @@ context("AES", () => {
     },
     {
       name: "AES-256-KW",
-      skip: typeof module !== "undefined", // skip for nodejs
+      skip: typeof process !== "undefined", // skip for nodejs
       actions: {
         generateKey: [
           {
