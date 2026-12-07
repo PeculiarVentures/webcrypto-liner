@@ -107,5 +107,10 @@
     "spec": [
       "test/**/*.ts"
     ]
+  },
+  "overrides": {
+    "rollup-plugin-terser": {
+      "rollup": "$rollup"
+    }
   }
 }
