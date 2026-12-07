@@ -2,7 +2,8 @@
 
 [![license](https://img.shields.io/badge/license-MIT-green.svg?style=flat)](https://raw.githubusercontent.com/PeculiarVentures/webcrypto-liner/master/LICENSE)
 [![npm version](https://badge.fury.io/js/webcrypto-liner.svg)](https://badge.fury.io/js/webcrypto-liner)
-![test](https://github.com/PeculiarVentures/webcrypto-liner/workflows/test/badge.svg)
+[![test](https://github.com/PeculiarVentures/webcrypto-liner/actions/workflows/test.yml/badge.svg?branch=master)](https://github.com/PeculiarVentures/webcrypto-liner/actions/workflows/test.yml)
+[![Coverage Status](https://coveralls.io/repos/github/PeculiarVentures/webcrypto-liner/badge.svg?branch=master)](https://coveralls.io/github/PeculiarVentures/webcrypto-liner?branch=master)
 
 [![NPM](https://nodei.co/npm/webcrypto-liner.png)](https://nodei.co/npm/webcrypto-liner/)
 
@@ -61,16 +62,35 @@ If you do not load any of the dependencies that provide cryptographic implementa
 
 You can see the `webcrypto-liner` in use in the [`pv-webcrypto-tests` page](https://peculiarventures.github.io/pv-webcrypto-tests/).
 
+## Installation
+
+```
+npm install webcrypto-liner
+```
+
+The package ships these builds:
+
+| File                                 | Format               | Target                |
+| ------------------------------------ | -------------------- | --------------------- |
+| `build/index.js`                     | CommonJS (`main`)    | ES2015                |
+| `build/index.es.js`                  | ES module (`module`) | ES2015                |
+| `build/webcrypto-liner.shim.js`      | Browser script       | ES5 (IE 11)           |
+| `build/webcrypto-liner.shim.min.js`  | Browser script       | ES5 (IE 11), minified |
+| `build/webcrypto-liner.shim.mjs`     | Browser script       | Chrome 60+            |
+| `build/webcrypto-liner.shim.min.mjs` | Browser script       | Chrome 60+, minified  |
+
+The browser scripts replace `self.crypto` with liner's `Crypto` and expose the API on the global `liner`. They expect `elliptic` and `asmCrypto` as globals when you need the algorithms those libraries provide. Despite the extension, the `.mjs` shims are classic scripts, not ES modules. The files are also available from jsDelivr, for example `https://cdn.jsdelivr.net/npm/webcrypto-liner@1/build/webcrypto-liner.shim.min.js`. The elliptic package on npm has no browser bundle; load it from elliptic's GitHub release through jsDelivr, as in the example below.
+
 ## Using
 
 ```html
 <head>
   <!-- Crypto providers are optional -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-polyfill/7.7.0/polyfill.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/asmCrypto/2.3.2/asmcrypto.all.es5.min.js"></script>
-  <script src="https://cdn.rawgit.com/indutny/elliptic/master/dist/elliptic.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@babel/polyfill@7.12.1/dist/polyfill.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/asmcrypto.js@2.3.2/asmcrypto.all.es5.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/indutny/elliptic@v6.6.1/dist/elliptic.min.js"></script>
   <!-- Crypto -->
-  <script src="webcrypto-liner.shim.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/webcrypto-liner@1/build/webcrypto-liner.shim.min.js"></script>
 </head>
 <body>
   <script>
@@ -97,22 +117,18 @@ You can see the `webcrypto-liner` in use in the [`pv-webcrypto-tests` page](http
 </body>
 ```
 
-## Dependencies
-
-typescript
+## Development
 
 ```
-npm install typescript --global
+npm ci
+npm run lint          # oxlint
+npm run format:check  # oxfmt
+npm run typecheck     # tsc --noEmit
+npm test              # vitest
+npm run build         # rollup: CommonJS, ES module and the four browser shims
 ```
 
-## Installation
-
-The module has been designed to be useful in ES6 and ES5 projects. The default is ES5 with commonjs, to install and build you would run:
-
-```
-npm install
-npm run build
-```
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the commit conventions and the release process.
 
 ## FAQ
 
