@@ -97,7 +97,7 @@ declare module "elliptic" {
     ed25519: any;
     secp256k1: any;
   };
-  function ec(namedCurve: string): EllipticJS.EC;
+  function ec(curve: string | object): EllipticJS.EC;
   const eddsa: any;
 }
 

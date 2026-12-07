@@ -3,6 +3,7 @@ import { JsonParser, JsonSerializer } from "@peculiar/json-schema";
 import * as elliptic from "elliptic";
 import * as core from "webcrypto-core";
 import { concat } from "../../helper";
+import { getBrainpoolCurve } from "./brainpool";
 import { getOidByNamedCurve } from "./helper";
 import { EcCryptoKey } from "./key";
 
@@ -129,7 +130,8 @@ export class EcCrypto {
   }
 
   private static initEcKey(namedCurve: string): EllipticJS.EC {
-    return elliptic.ec(this.getNamedCurve(namedCurve));
+    const name = this.getNamedCurve(namedCurve);
+    return elliptic.ec(getBrainpoolCurve(name) || name);
   }
 
   private static exportPkcs8Key(key: EcCryptoKey): ArrayBuffer {
