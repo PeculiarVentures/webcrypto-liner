@@ -1,5 +1,4 @@
 export class Debug {
-
   public static get enabled(): boolean {
     return typeof self !== "undefined" && (self as any).PV_WEBCRYPTO_LINER_LOG;
   }
@@ -38,5 +37,4 @@ export class Debug {
       console.trace(...args);
     }
   }
-
 }

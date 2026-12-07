@@ -5,10 +5,14 @@ import * as core from "webcrypto-core";
 import { CryptoKey } from "../../key";
 
 export class EdPublicKey extends CryptoKey implements IJsonConvertible {
-
   public algorithm!: EcKeyAlgorithm;
 
-  public constructor(algorithm: EcKeyAlgorithm, extractable: boolean, usages: KeyUsage[], public data: EllipticJS.EllipticKeyPair) {
+  public constructor(
+    algorithm: EcKeyAlgorithm,
+    extractable: boolean,
+    usages: KeyUsage[],
+    public data: EllipticJS.EllipticKeyPair,
+  ) {
     super(algorithm, extractable, "public", usages);
   }
 

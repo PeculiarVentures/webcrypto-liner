@@ -1,7 +1,6 @@
 // tslint:disable: no-namespace
 
 declare namespace des {
-
   type DesOperationType = "encrypt" | "decrypt" | string;
 
   class Cipher {
@@ -26,5 +25,4 @@ declare namespace des {
   class CBC {
     public static instantiate(type: typeof DES): typeof DES;
   }
-
 }

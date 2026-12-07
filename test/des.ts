@@ -4,7 +4,6 @@ import * as core from "webcrypto-core";
 import { liner, testCrypto } from "./utils";
 
 describe("DES", () => {
-
   testCrypto(liner, [
     {
       name: "DES-CBC",
@@ -122,5 +121,4 @@ describe("DES", () => {
       },
     },
   ]);
-
 });

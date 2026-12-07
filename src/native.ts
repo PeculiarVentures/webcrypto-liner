@@ -6,9 +6,9 @@ if (typeof self !== "undefined") {
 }
 
 export let nativeCrypto: core.NativeCrypto =
-  window["msCrypto"]  // IE
-  || window.crypto          // other browsers
-  || {};                    // if crypto is empty
+  window["msCrypto"] || // IE
+  window.crypto || // other browsers
+  {}; // if crypto is empty
 export let nativeSubtle: core.NativeSubtleCrypto | null = null;
 try {
   nativeSubtle = nativeCrypto?.subtle || nativeCrypto?.["webkitSubtle"] || null;

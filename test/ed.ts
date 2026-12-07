@@ -9,7 +9,6 @@ const crypto = new NodeCrypto();
 const liner = new Crypto();
 
 describe("ED", () => {
-
   describe("generate/export/import/sign/verify", () => {
     const alg = { name: "EdDSA", namedCurve: "Ed25519" };
     const data = Buffer.from("Some message to sign");
@@ -76,7 +75,5 @@ describe("ED", () => {
 
       assert.strictEqual(linerOk, nodeOk);
     });
-
   });
-
 });

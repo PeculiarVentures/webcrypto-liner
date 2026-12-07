@@ -9,7 +9,6 @@ import { RsaCryptoKey } from "./key";
 export type AsmCryptoRsaKey = Uint8Array[];
 
 export class RsaCrypto {
-
   public static RsaSsa = "RSASSA-PKCS1-v1_5";
   public static RsaPss = "RSA-PSS";
   public static RsaOaep = "RSA-OAEP";
@@ -40,11 +39,23 @@ export class RsaCrypto {
 
     // create private key
     const pkcs8 = await crypto.subtle.exportKey("pkcs8", keys.privateKey);
-    const privateKey = await crypto.subtle.importKey("pkcs8", pkcs8, algorithm, extractable, keyUsages.filter((o) => this.privateUsages.includes(o)));
+    const privateKey = await crypto.subtle.importKey(
+      "pkcs8",
+      pkcs8,
+      algorithm,
+      extractable,
+      keyUsages.filter((o) => this.privateUsages.includes(o)),
+    );
 
     // create public key
     const spki = await crypto.subtle.exportKey("spki", keys.publicKey);
-    const publicKey = await crypto.subtle.importKey("spki", spki, algorithm, true, keyUsages.filter((o) => this.publicUsages.includes(o)));
+    const publicKey = await crypto.subtle.importKey(
+      "spki",
+      spki,
+      algorithm,
+      true,
+      keyUsages.filter((o) => this.publicUsages.includes(o)),
+    );
 
     return { privateKey, publicKey };
   }
@@ -79,9 +90,7 @@ export class RsaCrypto {
     }
     const key = new RsaCryptoKey(
       {
-        publicExponent: asmKey[1][1] === 1
-          ? asmKey[1].slice(1)
-          : asmKey[1].slice(3),
+        publicExponent: asmKey[1][1] === 1 ? asmKey[1].slice(1) : asmKey[1].slice(3),
         modulusLength: asmKey[0].byteLength << 3,
         ...algorithm,
       } as RsaHashedKeyAlgorithm,
@@ -127,9 +136,7 @@ export class RsaCrypto {
   private static exportSpkiKey(key: RsaCryptoKey): ArrayBuffer {
     const publicKey = new core.asn1.RsaPublicKey();
     publicKey.modulus = key.data[0].buffer;
-    publicKey.publicExponent = key.data[1][1] === 1
-      ? key.data[1].buffer.slice(1)
-      : key.data[1].buffer.slice(3);
+    publicKey.publicExponent = key.data[1][1] === 1 ? key.data[1].buffer.slice(1) : key.data[1].buffer.slice(3);
 
     const keyInfo = new core.asn1.PublicKeyInfo();
     keyInfo.publicKeyAlgorithm.algorithm = "1.2.840.113549.1.1.1";
@@ -197,19 +204,14 @@ export class RsaCrypto {
       key = new core.asn1.RsaPublicKey();
     }
     key.modulus = asmKey[0].buffer;
-    key.publicExponent = asmKey[1][1] === 1
-      ? asmKey[1].buffer.slice(1)
-      : asmKey[1].buffer.slice(3);
+    key.publicExponent = asmKey[1][1] === 1 ? asmKey[1].buffer.slice(1) : asmKey[1].buffer.slice(3);
 
     return key;
   }
 
   private static importAsmKey(key: core.asn1.RsaPrivateKey | core.asn1.RsaPublicKey): AsmCryptoRsaKey {
     const expPadding = new Uint8Array(4 - key.publicExponent.byteLength);
-    const asmKey: AsmCryptoRsaKey = [
-      new Uint8Array(key.modulus),
-      concat(expPadding, new Uint8Array(key.publicExponent)),
-    ];
+    const asmKey: AsmCryptoRsaKey = [new Uint8Array(key.modulus), concat(expPadding, new Uint8Array(key.publicExponent))];
     if (key instanceof core.asn1.RsaPrivateKey) {
       asmKey.push(new Uint8Array(key.privateExponent));
       asmKey.push(new Uint8Array(key.prime1));
@@ -221,5 +223,4 @@ export class RsaCrypto {
 
     return asmKey;
   }
-
 }

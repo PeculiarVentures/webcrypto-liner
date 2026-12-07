@@ -6,7 +6,6 @@ import { isAlgorithm } from "../../utils";
 import { AesCryptoKey } from "./key";
 
 export class AesCrypto {
-
   public static AesCBC = "AES-CBC";
   public static AesECB = "AES-ECB";
   public static AesGCM = "AES-GCM";
@@ -91,5 +90,4 @@ export class AesCrypto {
 
     return core.BufferSourceConverter.toArrayBuffer(result);
   }
-
 }

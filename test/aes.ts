@@ -4,7 +4,6 @@ import { Browser } from "../src/helper";
 import { browser, liner, testCrypto } from "./utils";
 
 describe("AES", () => {
-
   testCrypto(liner, [
     //#region AES-CBC
     {
@@ -258,8 +257,9 @@ describe("AES", () => {
     },
     {
       name: "AES-192-CTR",
-      skip: browser.name === Browser.Chrome // Chrome doesn't implement this alg
-        || browser.name === Browser.Edge,
+      skip:
+        browser.name === Browser.Chrome || // Chrome doesn't implement this alg
+        browser.name === Browser.Edge,
       actions: {
         generateKey: [
           {
@@ -594,8 +594,9 @@ describe("AES", () => {
     },
     {
       name: "AES-192-KW",
-      skip: typeof process !== "undefined" // skip for nodejs
-        || browser.name === Browser.Chrome, // Chrome doesn't support AES-192-KW
+      skip:
+        typeof process !== "undefined" || // skip for nodejs
+        browser.name === Browser.Chrome, // Chrome doesn't support AES-192-KW
       actions: {
         generateKey: [
           {
@@ -895,7 +896,5 @@ describe("AES", () => {
       },
     },
     //#endregion
-
   ]);
-
 });

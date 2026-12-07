@@ -8,7 +8,6 @@ export type RsaPkcs1Params = Algorithm;
 export type RsaPkcs1SignParams = core.HashedAlgorithm;
 
 export class RsaEsProvider extends core.ProviderCrypto {
-
   public name = "RSAES-PKCS1-v1_5";
   public usages = {
     publicKey: ["encrypt", "wrapKey"] as core.KeyUsages,

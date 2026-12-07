@@ -10,12 +10,11 @@ import { EdPrivateKey } from "./private_key";
 import { EdPublicKey } from "./public_key";
 
 export class EdCrypto {
-
   public static publicKeyUsages = ["verify"];
   public static privateKeyUsages = ["sign", "deriveKey", "deriveBits"];
 
   public static checkLib(): void {
-    if (typeof (elliptic) === "undefined") {
+    if (typeof elliptic === "undefined") {
       throw new core.OperationError("Cannot implement EC mechanism. Add 'https://peculiarventures.github.io/pv-webcrypto-tests/src/elliptic.js' script to your project");
     }
   }
@@ -108,7 +107,7 @@ export class EdCrypto {
 
     // Padding
     let len = array.length;
-    len = (len > 32 ? (len > 48 ? 66 : 48) : 32);
+    len = len > 32 ? (len > 48 ? 66 : 48) : 32;
     if (array.length < len) {
       array = EdCrypto.concat(new Uint8Array(len - array.length), array);
     }
@@ -183,10 +182,7 @@ export class EdCrypto {
   }
 
   protected static importPrivateKey(asnKey: core.asn1.CurvePrivateKey, algorithm: EcKeyImportParams, extractable: boolean, keyUsages: KeyUsage[]): EdPrivateKey {
-    const key = new EdPrivateKey(
-      Object.assign({}, algorithm),
-      extractable,
-      keyUsages, null);
+    const key = new EdPrivateKey(Object.assign({}, algorithm), extractable, keyUsages, null);
 
     key.fromJSON({
       crv: algorithm.namedCurve,
@@ -197,10 +193,7 @@ export class EdCrypto {
   }
 
   protected static async importPublicKey(asnKey: ArrayBuffer, algorithm: EcKeyImportParams, extractable: boolean, keyUsages: KeyUsage[]): Promise<EdPublicKey> {
-    const key = new EdPublicKey(
-      Object.assign({}, algorithm),
-      extractable,
-      keyUsages, null);
+    const key = new EdPublicKey(Object.assign({}, algorithm), extractable, keyUsages, null);
 
     key.fromJSON({
       crv: algorithm.namedCurve,
@@ -209,5 +202,4 @@ export class EdCrypto {
 
     return key;
   }
-
 }

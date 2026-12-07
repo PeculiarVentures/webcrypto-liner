@@ -3,7 +3,6 @@ import { EcCrypto } from "./crypto";
 import { EcCryptoKey } from "./key";
 
 export class EcdhProvider extends core.EcdhProvider {
-
   public namedCurves = ["P-256", "P-384", "P-521", "K-256", "brainpoolP256r1", "brainpoolP384r1", "brainpoolP512r1"];
 
   public async onGenerateKey(algorithm: EcKeyGenParams, extractable: boolean, keyUsages: KeyUsage[]): Promise<CryptoKeyPair> {
@@ -26,7 +25,7 @@ export class EcdhProvider extends core.EcdhProvider {
 
     // Padding
     let len = array.length;
-    len = (len > 32 ? (len > 48 ? 66 : 48) : 32);
+    len = len > 32 ? (len > 48 ? 66 : 48) : 32;
     if (array.length < len) {
       array = EcCrypto.concat(new Uint8Array(len - array.length), array);
     }
@@ -38,5 +37,4 @@ export class EcdhProvider extends core.EcdhProvider {
     super.checkCryptoKey(key, keyUsage);
     EcCrypto.checkCryptoKey(key);
   }
-
 }

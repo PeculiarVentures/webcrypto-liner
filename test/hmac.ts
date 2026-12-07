@@ -3,7 +3,6 @@ import { Convert } from "pvtsutils";
 import { ITestGenerateKeyAction, liner, testCrypto } from "./utils";
 
 describe("HMAC", () => {
-
   testCrypto(liner, [
     {
       name: "HMAC",
@@ -77,7 +76,8 @@ describe("HMAC", () => {
           },
         ],
         import: [
-          { // JWK SHA-1
+          {
+            // JWK SHA-1
             name: "JWK SHA-1",
             format: "jwk",
             data: {
@@ -95,7 +95,8 @@ describe("HMAC", () => {
             extractable: true,
             keyUsages: ["sign", "verify"],
           },
-          { // JWK SHA-256
+          {
+            // JWK SHA-256
             name: "JWK SHA-256",
             format: "jwk",
             data: {
@@ -112,7 +113,8 @@ describe("HMAC", () => {
             extractable: true,
             keyUsages: ["sign", "verify"],
           },
-          { // JWK SHA-384
+          {
+            // JWK SHA-384
             name: "JWK SHA-384",
             format: "jwk",
             data: {
@@ -129,7 +131,8 @@ describe("HMAC", () => {
             extractable: true,
             keyUsages: ["sign", "verify"],
           },
-          { // JWK SHA-512
+          {
+            // JWK SHA-512
             name: "JWK SHA-512",
             format: "jwk",
             data: {
@@ -146,7 +149,8 @@ describe("HMAC", () => {
             extractable: true,
             keyUsages: ["sign", "verify"],
           },
-          { // raw 128
+          {
+            // raw 128
             name: "raw 128",
             format: "raw",
             data: Convert.FromBase64Url("AQIDBAUGBwgJAAECAwQFBg"),
@@ -157,7 +161,8 @@ describe("HMAC", () => {
             extractable: true,
             keyUsages: ["sign", "verify"],
           },
-          { // raw 160
+          {
+            // raw 160
             name: "raw 160",
             format: "raw",
             data: new Uint8Array(20),

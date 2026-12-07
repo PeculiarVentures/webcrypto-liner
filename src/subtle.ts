@@ -6,15 +6,32 @@ import { Debug } from "./debug";
 import { Browser, BrowserInfo } from "./helper";
 import { CryptoKey } from "./key";
 import {
-  AesCbcProvider, AesCtrProvider, AesEcbProvider, AesGcmProvider, AesKwProvider,
-  DesCbcProvider, DesEde3CbcProvider,
-  EcCrypto, EcdhProvider,
+  AesCbcProvider,
+  AesCtrProvider,
+  AesEcbProvider,
+  AesGcmProvider,
+  AesKwProvider,
+  DesCbcProvider,
+  DesEde3CbcProvider,
+  EcCrypto,
+  EcdhProvider,
   EcdsaProvider,
   HmacProvider,
   Pbkdf2Provider,
-  RsaEsProvider, RsaOaepProvider, RsaPssProvider, RsaSsaProvider,
-  Sha1Provider, Sha256Provider, Sha512Provider,
-  EdDsaProvider, EcdhEsProvider, Sha3256Provider, Sha3384Provider, Sha3512Provider, Shake128Provider, Shake256Provider,
+  RsaEsProvider,
+  RsaOaepProvider,
+  RsaPssProvider,
+  RsaSsaProvider,
+  Sha1Provider,
+  Sha256Provider,
+  Sha512Provider,
+  EdDsaProvider,
+  EcdhEsProvider,
+  Sha3256Provider,
+  Sha3384Provider,
+  Sha3512Provider,
+  Shake128Provider,
+  Shake256Provider,
 } from "./mechs";
 import { getOidByNamedCurve } from "./mechs/ec/helper";
 import { nativeSubtle } from "./native";
@@ -23,7 +40,6 @@ import { WrappedNativeCryptoKey } from "./wrapped_native_key";
 type SubtleMethods = keyof core.SubtleCrypto;
 
 export class SubtleCrypto extends core.SubtleCrypto {
-
   private static readonly methods: SubtleMethods[] = ["digest", "importKey", "exportKey", "sign", "verify", "generateKey", "encrypt", "decrypt", "deriveBits", "deriveKey", "wrapKey", "unwrapKey"];
 
   /**
@@ -32,10 +48,7 @@ export class SubtleCrypto extends core.SubtleCrypto {
    * @param key
    */
   private static isAnotherKey(key: any): key is core.NativeCryptoKey {
-    if (typeof key === "object"
-      && typeof key.type === "string"
-      && typeof key.extractable === "boolean"
-      && typeof key.algorithm === "object") {
+    if (typeof key === "object" && typeof key.type === "string" && typeof key.extractable === "boolean" && typeof key.algorithm === "object") {
       return !(key instanceof CryptoKey);
     }
     return false;
@@ -116,8 +129,7 @@ export class SubtleCrypto extends core.SubtleCrypto {
   }
 
   public async exportKey(...args: any[]): Promise<any> {
-    return await this.fixFirefoxEcExportPkcs8(args) ||
-      await this.wrapNative("exportKey", ...args);
+    return (await this.fixFirefoxEcExportPkcs8(args)) || (await this.wrapNative("exportKey", ...args));
   }
 
   public async generateKey(...args: any[]): Promise<any> {
@@ -181,7 +193,7 @@ export class SubtleCrypto extends core.SubtleCrypto {
         // wrapKey(format, key, wrappingKey, wrapAlgorithm);
         // indexes    0     1        2             3
         const data = await this.exportKey(args[0], args[1]);
-        const keyData = (args[0] === "jwk") ? Convert.FromUtf8String(JSON.stringify(data)) : data;
+        const keyData = args[0] === "jwk" ? Convert.FromUtf8String(JSON.stringify(data)) : data;
         const res = await this.encrypt(args[3], args[2], keyData);
         return res;
       } catch (e) {
@@ -195,7 +207,7 @@ export class SubtleCrypto extends core.SubtleCrypto {
         // unwrapKey(format, wrappedKey, unwrappingKey, unwrapAlgorithm, unwrappedKeyAlgorithm, extractable, keyUsages);
         // indexes     0          1            2               3                   4                 5           6
         const data = await this.decrypt(args[3], args[2], args[1]);
-        const keyData = (args[0] === "jwk") ? JSON.parse(Convert.ToUtf8String(data)) : data;
+        const keyData = args[0] === "jwk" ? JSON.parse(Convert.ToUtf8String(data)) : data;
         const res = await this.importKey(args[0], keyData, args[4], args[5], args[6]);
         return res;
       } catch (e) {
@@ -288,8 +300,18 @@ export class SubtleCrypto extends core.SubtleCrypto {
         const privateKeyUsages = ["sign", "decrypt", "unwrapKey", "deriveKey", "deriveBits"];
         const publicKeyUsages = ["verify", "encrypt", "wrapKey"];
         return {
-          privateKey: this.wrapNativeKey(res.privateKey, args[0], args[1], args[2].filter((o: string) => privateKeyUsages.includes(o))),
-          publicKey: this.wrapNativeKey(res.publicKey, args[0], args[1], args[2].filter((o: string) => publicKeyUsages.includes(o))),
+          privateKey: this.wrapNativeKey(
+            res.privateKey,
+            args[0],
+            args[1],
+            args[2].filter((o: string) => privateKeyUsages.includes(o)),
+          ),
+          publicKey: this.wrapNativeKey(
+            res.publicKey,
+            args[0],
+            args[1],
+            args[2].filter((o: string) => publicKeyUsages.includes(o)),
+          ),
         };
       } else if ("extractable" in res) {
         let algorithm: Algorithm;
@@ -321,10 +343,7 @@ export class SubtleCrypto extends core.SubtleCrypto {
 
   private wrapNativeKey(key: core.NativeCryptoKey, algorithm: AlgorithmIdentifier, extractable: boolean, keyUsages: KeyUsage[]): core.NativeCryptoKey {
     if (this.browserInfo.name === Browser.IE) {
-      const algs = [
-        "RSASSA-PKCS1-v1_5", "RSA-PSS", "RSA-OAEP",
-        "AES-CBC", "AES-CTR", "AES-KW", "HMAC",
-      ];
+      const algs = ["RSASSA-PKCS1-v1_5", "RSA-PSS", "RSA-OAEP", "AES-CBC", "AES-CTR", "AES-KW", "HMAC"];
       const index = algs.map((o) => o.toLowerCase()).indexOf(key.algorithm.name.toLowerCase());
       if (index !== -1) {
         const alg = this.prepareAlgorithm(algorithm);
@@ -378,8 +397,10 @@ export class SubtleCrypto extends core.SubtleCrypto {
             if (algorithm.toLowerCase() === arg.name.toLowerCase()) {
               arg.name = algorithm;
             }
-            if ((typeof arg.hash === "string" && algorithm.toLowerCase() === arg.hash.toLowerCase())
-              || (typeof arg.hash === "object" && typeof arg.hash.name === "string" && algorithm.toLowerCase() === arg.hash.name.toLowerCase())) {
+            if (
+              (typeof arg.hash === "string" && algorithm.toLowerCase() === arg.hash.toLowerCase()) ||
+              (typeof arg.hash === "object" && typeof arg.hash.name === "string" && algorithm.toLowerCase() === arg.hash.name.toLowerCase())
+            ) {
               arg.hash = { name: algorithm };
             }
           }
@@ -394,10 +415,7 @@ export class SubtleCrypto extends core.SubtleCrypto {
   private fixFirefoxEcImportPkcs8(args: any[]): void {
     const preparedAlgorithm = this.prepareAlgorithm(args[2]) as EcKeyImportParams;
     const algName = preparedAlgorithm.name.toUpperCase();
-    if (this.browserInfo.name === Browser.Firefox
-      && args[0] === "pkcs8"
-      && ~["ECDSA", "ECDH"].indexOf(algName)
-      && ~["P-256", "P-384", "P-521"].indexOf(preparedAlgorithm.namedCurve)) {
+    if (this.browserInfo.name === Browser.Firefox && args[0] === "pkcs8" && ~["ECDSA", "ECDH"].indexOf(algName) && ~["P-256", "P-384", "P-521"].indexOf(preparedAlgorithm.namedCurve)) {
       if (!core.BufferSourceConverter.isBufferSource(args[1])) {
         throw new TypeError("data: Is not ArrayBuffer or ArrayBufferView");
       }
@@ -422,10 +440,12 @@ export class SubtleCrypto extends core.SubtleCrypto {
    */
   private async fixFirefoxEcExportPkcs8(args: any[]): Promise<ArrayBuffer> {
     try {
-      if (this.browserInfo.name === Browser.Firefox
-        && args[0] === "pkcs8"
-        && ~["ECDSA", "ECDH"].indexOf(args[1].algorithm.name)
-        && ~["P-256", "P-384", "P-521"].indexOf(args[1].algorithm.namedCurve)) {
+      if (
+        this.browserInfo.name === Browser.Firefox &&
+        args[0] === "pkcs8" &&
+        ~["ECDSA", "ECDH"].indexOf(args[1].algorithm.name) &&
+        ~["P-256", "P-384", "P-521"].indexOf(args[1].algorithm.namedCurve)
+      ) {
         const jwk = await this.exportKey("jwk", args[1]);
 
         // Convert JWK to PKCS8
@@ -433,9 +453,7 @@ export class SubtleCrypto extends core.SubtleCrypto {
 
         const keyInfo = new core.asn1.PrivateKeyInfo();
         keyInfo.privateKeyAlgorithm.algorithm = EcCrypto.ASN_ALGORITHM;
-        keyInfo.privateKeyAlgorithm.parameters = AsnConvert.serialize(
-          new core.asn1.ObjectIdentifier(getOidByNamedCurve(args[1].algorithm.namedCurve)),
-        );
+        keyInfo.privateKeyAlgorithm.parameters = AsnConvert.serialize(new core.asn1.ObjectIdentifier(getOidByNamedCurve(args[1].algorithm.namedCurve)));
         keyInfo.privateKey = AsnConvert.serialize(ecKey);
 
         return AsnConvert.serialize(keyInfo);
@@ -445,5 +463,4 @@ export class SubtleCrypto extends core.SubtleCrypto {
       return null;
     }
   }
-
 }

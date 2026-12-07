@@ -8,9 +8,8 @@ import { nativeCrypto } from "../../native";
 import { DesCryptoKey } from "./key";
 
 export class DesCrypto {
-
   public static checkLib(): void {
-    if (typeof (des) === "undefined") {
+    if (typeof des === "undefined") {
       throw new core.OperationError("Cannot implement DES mechanism. Add 'https://peculiarventures.github.io/pv-webcrypto-tests/src/des.js' script to your project");
     }
   }
@@ -55,8 +54,7 @@ export class DesCrypto {
     }
 
     // check key length
-    if ((algorithm.name === "DES-CBC" && raw.byteLength !== 8)
-      || (algorithm.name === "DES-EDE3-CBC" && raw.byteLength !== 24)) {
+    if ((algorithm.name === "DES-CBC" && raw.byteLength !== 8) || (algorithm.name === "DES-EDE3-CBC" && raw.byteLength !== 24)) {
       throw new core.OperationError("keyData: Is wrong key length");
     }
 
@@ -99,5 +97,4 @@ export class DesCrypto {
     const enc = DesCipher.update(new Uint8Array(data)).concat(DesCipher.final());
     return new Uint8Array(enc).buffer;
   }
-
 }

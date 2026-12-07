@@ -6,7 +6,6 @@ import { nativeCrypto } from "../../native";
 import { HmacCryptoKey } from "./key";
 
 export class HmacProvider extends core.HmacProvider {
-
   public async onGenerateKey(algorithm: HmacKeyGenParams, extractable: boolean, keyUsages: KeyUsage[]): Promise<CryptoKey> {
     const length = algorithm.length || this.getDefaultLength((algorithm.hash as Algorithm).name);
 
@@ -34,9 +33,7 @@ export class HmacProvider extends core.HmacProvider {
         throw new core.OperationError("key.algorithm.hash: Is not recognized");
     }
 
-    const result = new fn(key.data)
-      .process(core.BufferSourceConverter.toUint8Array(data))
-      .finish().result;
+    const result = new fn(key.data).process(core.BufferSourceConverter.toUint8Array(data)).finish().result;
 
     return core.BufferSourceConverter.toArrayBuffer(result);
   }
@@ -93,5 +90,4 @@ export class HmacProvider extends core.HmacProvider {
       throw new TypeError("key: Is not HMAC CryptoKey");
     }
   }
-
 }

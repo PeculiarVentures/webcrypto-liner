@@ -3,7 +3,6 @@ import { DesCrypto } from "./crypto";
 import { DesCryptoKey } from "./key";
 
 export class DesCbcProvider extends core.DesProvider {
-
   public keySizeBits = 64;
   public ivSize = 8;
   public name = "DES-CBC";
@@ -32,5 +31,4 @@ export class DesCbcProvider extends core.DesProvider {
     super.checkCryptoKey(key, keyUsage);
     DesCrypto.checkCryptoKey(key);
   }
-
 }
