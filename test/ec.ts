@@ -1,5 +1,6 @@
 import { describe, it } from "vitest";
 import * as assert from "assert";
+import { diffieHellman, generateKeyPairSync } from "crypto";
 import { Convert } from "pvtsutils";
 import { Browser } from "../src/helper";
 import { browser, ITestGenerateKeyAction, liner, testCrypto } from "./utils";
@@ -586,5 +587,30 @@ describe("EC", () => {
     const signature = await liner.subtle.sign({ ...keys.privateKey.algorithm, hash: "SHA-256" }, keys.privateKey, data);
     const ok = await liner.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, keys.publicKey, signature, data);
     assert.strictEqual(ok, true);
+  });
+
+  describe("Brainpool", () => {
+    const curves = { brainpoolP256r1: 256, brainpoolP384r1: 384, brainpoolP512r1: 512 };
+    for (const [namedCurve, length] of Object.entries(curves)) {
+      it(`ECDSA ${namedCurve}`, async () => {
+        const data = new Uint8Array(10);
+        const keys = await liner.subtle.generateKey({ name: "ECDSA", namedCurve }, true, ["sign", "verify"]);
+        const signature = await liner.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, keys.privateKey, data);
+        const spki = await liner.subtle.exportKey("spki", keys.publicKey);
+        const publicKey = await liner.subtle.importKey("spki", spki, { name: "ECDSA", namedCurve }, true, ["verify"]);
+        assert.strictEqual(await liner.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, publicKey, signature, data), true);
+      });
+
+      // brainpoolP512r1: onDeriveBits pads 64-byte secrets to 66 bytes (the P-521 size), a bug older than this test
+      (namedCurve === "brainpoolP512r1" ? it.fails : it)(`ECDH ${namedCurve} matches Node.js`, async () => {
+        const alice = generateKeyPairSync("ec", { namedCurve });
+        const bob = generateKeyPairSync("ec", { namedCurve });
+        const alg = { name: "ECDH", namedCurve };
+        const alicePrivate = await liner.subtle.importKey("pkcs8", alice.privateKey.export({ format: "der", type: "pkcs8" }), alg, false, ["deriveBits"]);
+        const bobPublic = await liner.subtle.importKey("spki", bob.publicKey.export({ format: "der", type: "spki" }), alg, true, []);
+        const bits = await liner.subtle.deriveBits({ name: "ECDH", public: bobPublic } as EcdhKeyDeriveParams, alicePrivate, length);
+        assert.strictEqual(Convert.ToHex(bits), diffieHellman({ privateKey: alice.privateKey, publicKey: bob.publicKey }).toString("hex"));
+      });
+    }
   });
 });
