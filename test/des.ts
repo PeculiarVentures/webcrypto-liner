@@ -1,8 +1,9 @@
+import { describe } from "vitest";
 import { Convert } from "pvtsutils";
 import * as core from "webcrypto-core";
 import { liner, testCrypto } from "./utils";
 
-context("DES", () => {
+describe("DES", () => {
 
   testCrypto(liner, [
     {

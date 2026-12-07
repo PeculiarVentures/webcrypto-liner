@@ -3,7 +3,6 @@
 
 /.vscode
 
-.nyc_output/
 coverage/
 
 /build

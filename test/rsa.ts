@@ -1,8 +1,9 @@
+import { describe } from "vitest";
 import { Convert } from "pvtsutils";
 import { Browser } from "../src/helper";
 import { browser, ITestGenerateKeyAction, liner, testCrypto } from "./utils";
 
-context("RSA", () => {
+describe("RSA", () => {
 
   testCrypto(liner, [
     // RSASSA-PKCS1-v1_5

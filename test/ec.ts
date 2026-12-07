@@ -1,9 +1,10 @@
+import { describe, it } from "vitest";
 import * as assert from "assert";
 import { Convert } from "pvtsutils";
 import { Browser } from "../src/helper";
 import { browser, ITestGenerateKeyAction, liner, testCrypto } from "./utils";
 
-context("EC", () => {
+describe("EC", () => {
 
   testCrypto(liner, [
     {

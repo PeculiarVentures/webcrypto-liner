@@ -1,7 +1,8 @@
+import { describe } from "vitest";
 import { Convert } from "pvtsutils";
 import { ITestGenerateKeyAction, liner, testCrypto } from "./utils";
 
-context("HMAC", () => {
+describe("HMAC", () => {
 
   testCrypto(liner, [
     {

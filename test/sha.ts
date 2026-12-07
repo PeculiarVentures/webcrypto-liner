@@ -1,8 +1,9 @@
+import { describe } from "vitest";
 import { Convert } from "pvtsutils";
 import { ShakeParams } from "webcrypto-core";
 import { liner, testCrypto } from "./utils";
 
-context("SHA", () => {
+describe("SHA", () => {
 
   const data = new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8, 9, 0]);
 
@@ -25,7 +26,7 @@ context("SHA", () => {
           },
           {
             name: "SHA-384",
-            skip: typeof module !== "undefined", // skip for nodejs
+            skip: typeof process !== "undefined", // skip for nodejs
             algorithm: "SHA-384",
             data,
             hash: Convert.FromBase64("E9WqubQC9JnxffIniWwf0soI91o5z0Kbvk+s/32Fi3z28kAh+Fcne7Hgy1nnW4rR"),

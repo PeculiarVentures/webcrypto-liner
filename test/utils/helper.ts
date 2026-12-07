@@ -1,4 +1,5 @@
 import * as assert from "assert";
+import { describe, it } from "vitest";
 import { Convert } from "pvtsutils";
 import { BrowserInfo } from "../../src/helper";
 
@@ -125,14 +126,12 @@ async function getKeys(crypto: Crypto, key: IImportKeyParams | IImportKeyPairPar
   return keys;
 }
 
-function wrapSkipOnly(item: Mocha.TestFunction, params: ITestMochaFunction): Mocha.PendingTestFunction;
-function wrapSkipOnly(item: Mocha.SuiteFunction, params: ITestMochaFunction): Mocha.PendingSuiteFunction;
-function wrapSkipOnly(item: Mocha.TestFunction | Mocha.SuiteFunction, params: ITestMochaFunction): Mocha.PendingTestFunction | Mocha.PendingSuiteFunction {
-  return params.skip
+function wrapSkipOnly<T extends typeof it | typeof describe>(item: T, params: ITestMochaFunction): T {
+  return (params.skip
     ? item.skip
     : params.only
       ? item.only
-      : item;
+      : item) as T;
 }
 
 async function wrapTest(promise: () => Promise<void>, action: ITestAction, index: number): Promise<void> {
@@ -151,10 +150,10 @@ async function wrapTest(promise: () => Promise<void>, action: ITestAction, index
 
 export function testCrypto(crypto: Crypto, params: ITestParams[]): void {
   params.forEach((param) => {
-    wrapSkipOnly(context, param)(param.name, () => {
+    wrapSkipOnly(describe, param)(param.name, () => {
       //#region Generate key
       if (param.actions.generateKey) {
-        context("Generate Key", () => {
+        describe("Generate Key", () => {
           param.actions.generateKey!.forEach((action, index) => {
             wrapTest(async () => {
               const algorithm = Object.assign({}, action.algorithm);
@@ -189,7 +188,7 @@ export function testCrypto(crypto: Crypto, params: ITestParams[]): void {
 
       //#region encrypt
       if (param.actions.encrypt) {
-        context("Encrypt/Decrypt", () => {
+        describe("Encrypt/Decrypt", () => {
           param.actions.encrypt!.forEach((action, index) => {
             wrapTest(async () => {
               // import keys
@@ -216,7 +215,7 @@ export function testCrypto(crypto: Crypto, params: ITestParams[]): void {
 
       //#region Import/Export
       if (param.actions.import) {
-        context("Import/Export", () => {
+        describe("Import/Export", () => {
           param.actions.import!.forEach((action, index) => {
             wrapTest(async () => {
               const importedKey = await crypto.subtle.importKey(
@@ -250,7 +249,7 @@ export function testCrypto(crypto: Crypto, params: ITestParams[]): void {
 
       //#region Sign/Verify
       if (param.actions.sign) {
-        context("Sign/Verify", () => {
+        describe("Sign/Verify", () => {
           param.actions.sign!.forEach((action, index) => {
             wrapTest(async () => {
               // import keys
@@ -280,7 +279,7 @@ export function testCrypto(crypto: Crypto, params: ITestParams[]): void {
 
       //#region Derive bits
       if (param.actions.deriveBits) {
-        context("Derive bits", () => {
+        describe("Derive bits", () => {
           param.actions.deriveBits!.forEach((action, index) => {
             wrapTest(async () => {
               // import keys
@@ -300,7 +299,7 @@ export function testCrypto(crypto: Crypto, params: ITestParams[]): void {
 
       //#region Derive key
       if (param.actions.deriveKey) {
-        context("Derive key", () => {
+        describe("Derive key", () => {
           param.actions.deriveKey!.forEach((action, index) => {
             wrapTest(async () => {
               // import keys
@@ -325,7 +324,7 @@ export function testCrypto(crypto: Crypto, params: ITestParams[]): void {
 
       //#region Digest
       if (param.actions.digest) {
-        context("Digest", () => {
+        describe("Digest", () => {
           param.actions.digest!.forEach((action, index) => {
             wrapTest(async () => {
               const hash = await crypto.subtle.digest(action.algorithm, action.data);
@@ -338,7 +337,7 @@ export function testCrypto(crypto: Crypto, params: ITestParams[]): void {
 
       //#region Wrap/Unwrap key
       if (param.actions.wrapKey) {
-        context("Wrap/Unwrap key", () => {
+        describe("Wrap/Unwrap key", () => {
           param.actions.wrapKey!.forEach((action, index) => {
             wrapTest(async () => {
               const wKey = (await getKeys(crypto, action.wKey)).privateKey;
