@@ -79,18 +79,18 @@ The package ships these builds:
 | `build/webcrypto-liner.shim.mjs`     | Browser script       | Chrome 60+            |
 | `build/webcrypto-liner.shim.min.mjs` | Browser script       | Chrome 60+, minified  |
 
-The browser scripts replace `self.crypto` with liner's `Crypto` and expose the API on the global `liner`. They expect `elliptic` and `asmCrypto` as globals when you need the algorithms those libraries provide. Despite the extension, the `.mjs` shims are classic scripts, not ES modules. The files are also available from npm CDNs such as `https://unpkg.com/webcrypto-liner/build/webcrypto-liner.shim.min.js`.
+The browser scripts replace `self.crypto` with liner's `Crypto` and expose the API on the global `liner`. They expect `elliptic` and `asmCrypto` as globals when you need the algorithms those libraries provide. Despite the extension, the `.mjs` shims are classic scripts, not ES modules. The files are also available from jsDelivr, for example `https://cdn.jsdelivr.net/npm/webcrypto-liner@1/build/webcrypto-liner.shim.min.js`. The elliptic package on npm has no browser bundle; load it from elliptic's GitHub release through jsDelivr, as in the example below.
 
 ## Using
 
 ```html
 <head>
   <!-- Crypto providers are optional -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-polyfill/7.7.0/polyfill.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/asmCrypto/2.3.2/asmcrypto.all.es5.min.js"></script>
-  <script src="https://cdn.rawgit.com/indutny/elliptic/master/dist/elliptic.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@babel/polyfill@7.12.1/dist/polyfill.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/asmcrypto.js@2.3.2/asmcrypto.all.es5.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/indutny/elliptic@v6.6.1/dist/elliptic.min.js"></script>
   <!-- Crypto -->
-  <script src="webcrypto-liner.shim.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/webcrypto-liner@1/build/webcrypto-liner.shim.min.js"></script>
 </head>
 <body>
   <script>

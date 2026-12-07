@@ -163,24 +163,22 @@ function getRandomValues(buffer) {
     return buffer;
 }
 
-var PATH = "../../src/";
-
 var _self = self;
 if (!(_self.crypto || _self.msCrypto)) {
     console.warn("WebCrypto: !WARNING! Webcrypto unable to get crypto || msCrypto getRandomValues, relying on supplied seed.");
-    importScripts(PATH + "seedrandom.js");
+    importScripts("https://cdn.jsdelivr.net/npm/seedrandom@3.0.5/seedrandom.min.js");
     postMessage(["seed", SEED_LEN]);
     _self.crypto = { getRandomValues: getRandomValues };
     Object.freeze(_self.crypto);
 }
 
 
-importScripts("../../../dist/webcrypto-liner.lib.js");
+importScripts("../../../build/webcrypto-liner.shim.js");
 switch (helper.BrowserInfo().name) {
     case helper.Browser.IE:
-        importScripts(PATH + "promise.min.js");
+        importScripts("https://cdn.jsdelivr.net/npm/promise-polyfill@8.3.0/dist/polyfill.min.js");
     case helper.Browser.Edge:
     case helper.Browser.Safari:
-        importScripts(PATH + "asmcrypto.min.js");
-        importScripts(PATH + "elliptic.min.js");
+        importScripts("https://cdn.jsdelivr.net/npm/asmcrypto.js@2.3.2/asmcrypto.all.es5.min.js");
+        importScripts("https://cdn.jsdelivr.net/gh/indutny/elliptic@v6.6.1/dist/elliptic.min.js");
 }
