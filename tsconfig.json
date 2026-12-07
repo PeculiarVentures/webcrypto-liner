@@ -7,7 +7,8 @@
     "outDir": "build",
     "importHelpers": true,
     "removeComments": true,
-    "experimentalDecorators": true
+    "experimentalDecorators": true,
+    "skipLibCheck": true
   },
   "exclude": ["index.d.ts"]
 }
