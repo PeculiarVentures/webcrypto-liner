@@ -18,8 +18,8 @@
   ],
   "scripts": {
     "test": "vitest run",
-    "lint": "eslint . --ext .ts",
-    "lint:fix": "eslint --fix . --ext .ts",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
     "build": "rollup -c",
     "clear": "rimraf build/*",
     "rebuild": "npm run clear && npm run build",
@@ -29,7 +29,9 @@
     "prepub:next": "npm run lint && npm run build",
     "pub:next": "npm version prerelease --preid=next && npm publish --tag next",
     "postpub:next": "git push",
-    "coverage": "vitest run --coverage"
+    "coverage": "vitest run --coverage",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check"
   },
   "repository": {
     "type": "git",
@@ -56,11 +58,10 @@
     "@rollup/plugin-commonjs": "^25.0.7",
     "@rollup/plugin-node-resolve": "^15.2.3",
     "@types/node": "^20.11.5",
-    "@typescript-eslint/eslint-plugin": "^6.19.1",
-    "@typescript-eslint/parser": "^6.19.1",
     "@vitest/coverage-v8": "^4.1.12",
     "babel-preset-minify": "^0.5.2",
-    "eslint": "^8.56.0",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
     "rimraf": "^5.0.5",
     "rollup": "^4.9.6",
     "rollup-plugin-terser": "^7.0.2",
