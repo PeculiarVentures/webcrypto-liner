@@ -7,14 +7,13 @@ import { getOidByNamedCurve } from "./helper";
 import { EcCryptoKey } from "./key";
 
 export class EcCrypto {
-
   public static privateUsages: KeyUsage[] = ["sign", "deriveKey", "deriveBits"];
   public static publicUsages: KeyUsage[] = ["verify"];
 
   public static readonly ASN_ALGORITHM = "1.2.840.10045.2.1";
 
   public static checkLib(): void {
-    if (typeof (elliptic) === "undefined") {
+    if (typeof elliptic === "undefined") {
       throw new core.OperationError("Cannot implement EC mechanism. Add 'https://peculiarventures.github.io/pv-webcrypto-tests/src/elliptic.js' script to your project");
     }
   }
@@ -136,9 +135,7 @@ export class EcCrypto {
   private static exportPkcs8Key(key: EcCryptoKey): ArrayBuffer {
     const keyInfo = new core.asn1.PrivateKeyInfo();
     keyInfo.privateKeyAlgorithm.algorithm = this.ASN_ALGORITHM;
-    keyInfo.privateKeyAlgorithm.parameters = AsnConvert.serialize(
-      new core.asn1.ObjectIdentifier(getOidByNamedCurve(key.algorithm.namedCurve)),
-    );
+    keyInfo.privateKeyAlgorithm.parameters = AsnConvert.serialize(new core.asn1.ObjectIdentifier(getOidByNamedCurve(key.algorithm.namedCurve)));
     keyInfo.privateKey = AsnConvert.serialize(this.exportEcKey(key));
 
     return AsnConvert.serialize(keyInfo);
@@ -161,9 +158,7 @@ export class EcCrypto {
 
     const keyInfo = new core.asn1.PublicKeyInfo();
     keyInfo.publicKeyAlgorithm.algorithm = this.ASN_ALGORITHM;
-    keyInfo.publicKeyAlgorithm.parameters = AsnConvert.serialize(
-      new core.asn1.ObjectIdentifier(getOidByNamedCurve(key.algorithm.namedCurve)),
-    );
+    keyInfo.publicKeyAlgorithm.parameters = AsnConvert.serialize(new core.asn1.ObjectIdentifier(getOidByNamedCurve(key.algorithm.namedCurve)));
     keyInfo.publicKey = publicKey.value;
     return AsnConvert.serialize(keyInfo);
   }
@@ -231,5 +226,4 @@ export class EcCrypto {
     }
     throw new Error("namedCurve: Is not recognized");
   }
-
 }

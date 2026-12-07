@@ -5,7 +5,12 @@ import { CryptoKey } from "../../key";
 export class AesCryptoKey extends CryptoKey {
   public algorithm: AesKeyAlgorithm;
 
-  constructor(algorithm: AesKeyAlgorithm, extractable: boolean, usages: KeyUsage[], public raw: Uint8Array) {
+  constructor(
+    algorithm: AesKeyAlgorithm,
+    extractable: boolean,
+    usages: KeyUsage[],
+    public raw: Uint8Array,
+  ) {
     super(algorithm, extractable, "secret", usages);
   }
 

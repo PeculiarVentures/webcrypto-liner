@@ -1,15 +1,13 @@
 {
-    "compilerOptions": {
-        "module": "commonjs",
-        "target": "es2015",
-        "moduleResolution": "node",
-        "sourceMap": false,
-        "outDir": "build",
-        "importHelpers": true,
-        "removeComments": true,
-        "experimentalDecorators": true
-    },
-    "exclude": [
-        "index.d.ts"
-    ]
+  "compilerOptions": {
+    "module": "commonjs",
+    "target": "es2015",
+    "moduleResolution": "node",
+    "sourceMap": false,
+    "outDir": "build",
+    "importHelpers": true,
+    "removeComments": true,
+    "experimentalDecorators": true
+  },
+  "exclude": ["index.d.ts"]
 }

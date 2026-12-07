@@ -7,7 +7,12 @@ import { Convert } from "pvtsutils";
 export class EdPrivateKey extends CryptoKey implements IJsonConvertible {
   public algorithm!: EcKeyAlgorithm;
 
-  public constructor(algorithm: EcKeyAlgorithm, extractable: boolean, usages: KeyUsage[], public data: EllipticJS.EllipticKeyPair) {
+  public constructor(
+    algorithm: EcKeyAlgorithm,
+    extractable: boolean,
+    usages: KeyUsage[],
+    public data: EllipticJS.EllipticKeyPair,
+  ) {
     super(algorithm, extractable, "private", usages);
   }
 
@@ -44,5 +49,4 @@ export class EdPrivateKey extends CryptoKey implements IJsonConvertible {
 
     return this;
   }
-
 }

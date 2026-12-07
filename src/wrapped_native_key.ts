@@ -1,18 +1,11 @@
-
 import { NativeCryptoKey } from "webcrypto-core";
 import { CryptoKey } from "./key";
 
 export class WrappedNativeCryptoKey extends CryptoKey {
-
   // tslint:disable-next-line: member-access
   #nativeKey: CryptoKey;
 
-  constructor(
-    algorithm: KeyAlgorithm,
-    extractable: boolean,
-    type: KeyType,
-    usages: KeyUsage[],
-    nativeKey: NativeCryptoKey) {
+  constructor(algorithm: KeyAlgorithm, extractable: boolean, type: KeyType, usages: KeyUsage[], nativeKey: NativeCryptoKey) {
     super(algorithm, extractable, type, usages);
     this.#nativeKey = nativeKey;
   }
@@ -21,5 +14,4 @@ export class WrappedNativeCryptoKey extends CryptoKey {
   public getNative(): CryptoKey {
     return this.#nativeKey;
   }
-
 }

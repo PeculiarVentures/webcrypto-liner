@@ -18,7 +18,6 @@ export function b2a(buffer: ArrayBuffer | ArrayBufferView): number[] {
 }
 
 export class EcdsaProvider extends core.EcdsaProvider {
-
   public override hashAlgorithms = ["SHA-1", "SHA-256", "SHA-384", "SHA-512", "SHA3-256", "SHA3-384", "SHA3-512"];
   public namedCurves = ["P-256", "P-384", "P-521", "K-256", "brainpoolP256r1", "brainpoolP384r1", "brainpoolP512r1"];
 
@@ -71,5 +70,4 @@ export class EcdsaProvider extends core.EcdsaProvider {
     super.checkCryptoKey(key, keyUsage);
     EcCrypto.checkCryptoKey(key);
   }
-
 }

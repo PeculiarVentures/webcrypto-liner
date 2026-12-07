@@ -4,16 +4,13 @@ import { AesCrypto } from "./crypto";
 import { AesCryptoKey } from "./key";
 
 export class AesCtrProvider extends core.AesCtrProvider {
-
   public async onEncrypt(algorithm: AesCtrParams, key: AesCryptoKey, data: ArrayBuffer): Promise<ArrayBuffer> {
-    const result = new asmCrypto.AES_CTR(key.raw, core.BufferSourceConverter.toUint8Array(algorithm.counter))
-      .encrypt(core.BufferSourceConverter.toUint8Array(data));
+    const result = new asmCrypto.AES_CTR(key.raw, core.BufferSourceConverter.toUint8Array(algorithm.counter)).encrypt(core.BufferSourceConverter.toUint8Array(data));
     return core.BufferSourceConverter.toArrayBuffer(result);
   }
 
   public async onDecrypt(algorithm: AesCtrParams, key: AesCryptoKey, data: ArrayBuffer): Promise<ArrayBuffer> {
-    const result = new asmCrypto.AES_CTR(key.raw, core.BufferSourceConverter.toUint8Array(algorithm.counter))
-      .decrypt(core.BufferSourceConverter.toUint8Array(data));
+    const result = new asmCrypto.AES_CTR(key.raw, core.BufferSourceConverter.toUint8Array(algorithm.counter)).decrypt(core.BufferSourceConverter.toUint8Array(data));
     return core.BufferSourceConverter.toArrayBuffer(result);
   }
 

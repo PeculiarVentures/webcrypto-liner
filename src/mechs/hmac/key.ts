@@ -8,7 +8,6 @@ export const JsonBase64UrlConverter: IJsonConverter<Buffer, string> = {
 };
 
 export class HmacCryptoKey extends CryptoKey {
-
   @JsonProp({ name: "ext", type: JsonPropTypes.Boolean, optional: true })
   public extractable: boolean;
 
@@ -36,20 +35,9 @@ export class HmacCryptoKey extends CryptoKey {
   }
 
   constructor();
-  constructor(
-    algorithm: KeyAlgorithm,
-    extractable: boolean,
-    usages: KeyUsage[],
-    data: Uint8Array,
-  );
-  constructor(
-    algorithm = { name: "HMAC" },
-    extractable = false,
-    usages: KeyUsage[] = [],
-    data = new Uint8Array(0),
-  ) {
+  constructor(algorithm: KeyAlgorithm, extractable: boolean, usages: KeyUsage[], data: Uint8Array);
+  constructor(algorithm = { name: "HMAC" }, extractable = false, usages: KeyUsage[] = [], data = new Uint8Array(0)) {
     super(algorithm, extractable, "secret", usages);
     this.data = data;
   }
-
 }

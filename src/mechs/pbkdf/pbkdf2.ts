@@ -3,14 +3,8 @@ import * as core from "webcrypto-core";
 import { PbkdfCryptoKey } from "./key";
 
 export class Pbkdf2Provider extends core.Pbkdf2Provider {
-
   public async onImportKey(format: KeyFormat, keyData: JsonWebKey | ArrayBuffer, algorithm: Algorithm, extractable: boolean, keyUsages: KeyUsage[]): Promise<CryptoKey> {
-    return new PbkdfCryptoKey(
-      algorithm,
-      extractable,
-      keyUsages,
-      core.BufferSourceConverter.toUint8Array(keyData as ArrayBuffer),
-    );
+    return new PbkdfCryptoKey(algorithm, extractable, keyUsages, core.BufferSourceConverter.toUint8Array(keyData as ArrayBuffer));
   }
 
   public async onDeriveBits(algorithm: Pbkdf2Params, baseKey: PbkdfCryptoKey, length: number): Promise<ArrayBuffer> {
@@ -39,5 +33,4 @@ export class Pbkdf2Provider extends core.Pbkdf2Provider {
       throw new TypeError("key: Is not PbkdfCryptoKey");
     }
   }
-
 }

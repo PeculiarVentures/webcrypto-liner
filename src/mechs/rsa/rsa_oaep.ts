@@ -5,7 +5,6 @@ import { RsaCrypto } from "./crypto";
 import { RsaCryptoKey } from "./key";
 
 export class RsaOaepProvider extends core.RsaOaepProvider {
-
   public async onGenerateKey(algorithm: RsaHashedKeyGenParams, extractable: boolean, keyUsages: KeyUsage[]): Promise<CryptoKeyPair> {
     return RsaCrypto.generateKey(algorithm, extractable, keyUsages);
   }
@@ -47,5 +46,4 @@ export class RsaOaepProvider extends core.RsaOaepProvider {
     }
     return core.BufferSourceConverter.toArrayBuffer(res);
   }
-
 }

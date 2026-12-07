@@ -3,7 +3,6 @@ import { AesCrypto } from "./crypto";
 import { AesCryptoKey } from "./key";
 
 export class AesGcmProvider extends core.AesGcmProvider {
-
   public async onGenerateKey(algorithm: AesKeyGenParams, extractable: boolean, keyUsages: KeyUsage[]): Promise<CryptoKey> {
     return AesCrypto.generateKey(algorithm, extractable, keyUsages);
   }
@@ -28,5 +27,4 @@ export class AesGcmProvider extends core.AesGcmProvider {
     super.checkCryptoKey(key, keyUsage);
     AesCrypto.checkCryptoKey(key);
   }
-
 }

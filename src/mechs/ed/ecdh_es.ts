@@ -4,7 +4,6 @@ import { EdPrivateKey } from "./private_key";
 import { EdPublicKey } from "./public_key";
 
 export class EcdhEsProvider extends core.EcdhEsProvider {
-
   public namedCurves: string[] = ["X25519"];
 
   public async onGenerateKey(algorithm: EcKeyGenParams, extractable: boolean, keyUsages: KeyUsage[]): Promise<CryptoKeyPair> {
@@ -14,7 +13,8 @@ export class EcdhEsProvider extends core.EcdhEsProvider {
         namedCurve: algorithm.namedCurve.replace(/^x/i, "X"),
       },
       extractable,
-      keyUsages);
+      keyUsages,
+    );
 
     return keys;
   }
@@ -32,5 +32,4 @@ export class EcdhEsProvider extends core.EcdhEsProvider {
     const key = await EdCrypto.importKey(format, keyData, { ...algorithm, name: this.name }, extractable, keyUsages);
     return key;
   }
-
 }

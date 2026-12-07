@@ -5,7 +5,12 @@ import { CryptoKey } from "../../key";
 export class DesCryptoKey extends CryptoKey {
   public algorithm: core.DesKeyAlgorithm;
 
-  constructor(algorithm: core.DesKeyAlgorithm, extractable: boolean, usages: KeyUsage[], public raw: Uint8Array) {
+  constructor(
+    algorithm: core.DesKeyAlgorithm,
+    extractable: boolean,
+    usages: KeyUsage[],
+    public raw: Uint8Array,
+  ) {
     super(algorithm, extractable, "secret", usages);
   }
 
@@ -30,5 +35,4 @@ export class DesCryptoKey extends CryptoKey {
         throw new core.AlgorithmError("Unsupported algorithm name");
     }
   }
-
 }

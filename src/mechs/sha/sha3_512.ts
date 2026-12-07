@@ -8,5 +8,4 @@ export class Sha3512Provider extends core.ProviderCrypto {
   public async onDigest(algorithm: Algorithm, data: ArrayBuffer): Promise<ArrayBuffer> {
     return hash512(new Uint8Array(data)).buffer;
   }
-
 }

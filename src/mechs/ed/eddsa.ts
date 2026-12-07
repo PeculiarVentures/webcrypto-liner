@@ -4,7 +4,6 @@ import { EdPrivateKey } from "./private_key";
 import { EdPublicKey } from "./public_key";
 
 export class EdDsaProvider extends core.EdDsaProvider {
-
   public namedCurves: string[] = ["Ed25519"];
 
   public async onGenerateKey(algorithm: EcKeyGenParams, extractable: boolean, keyUsages: KeyUsage[]): Promise<CryptoKeyPair> {
@@ -14,7 +13,8 @@ export class EdDsaProvider extends core.EdDsaProvider {
         namedCurve: algorithm.namedCurve.replace(/^ed/i, "Ed"),
       },
       extractable,
-      keyUsages);
+      keyUsages,
+    );
 
     return keys;
   }
@@ -35,5 +35,4 @@ export class EdDsaProvider extends core.EdDsaProvider {
     const key = await EdCrypto.importKey(format, keyData, { ...algorithm, name: this.name }, extractable, keyUsages);
     return key;
   }
-
 }
